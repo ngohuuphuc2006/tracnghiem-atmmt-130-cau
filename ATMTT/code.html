@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc nghiệm ATMMT — Trọn bộ 130 câu (1–130)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Thanh cuộn mảnh cho bảng điều hướng 130 câu */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Hiệu ứng trượt nhẹ cho thông báo toast */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-anim {
+      animation: slideUpFade 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ======================================================================= -->
+  <!-- THANH HEADER CỐ ĐỊNH: TIÊU ĐỀ, CHỌN PHẠM VI, THỐNG KÊ & THANH TIẾN ĐỘ -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Hàng 1: Tiêu đề + Thanh chọn nhanh phạm vi + Nút mở bảng câu trên mobile -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-sm sm:text-base lg:text-lg font-extrabold text-slate-900 leading-tight truncate">
+                An Toàn Mạng Máy Tính (ATMMT)
+              </h1>
+              <p id="session-subtitle" class="text-xs text-slate-500 font-medium truncate">
+                Toàn bộ 130 câu (1–130) • Tự động lưu tiến trình
+              </p>
+            </div>
+          </div>
+
+          <!-- Nút mở bảng điều hướng câu trên điện thoại / tablet -->
+          <button
+            id="mobile-nav-toggle"
+            type="button"
+            class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+            Bảng câu
+          </button>
+        </div>
+
+        <!-- Thanh chọn nhanh phạm vi ôn tập -->
+        <div class="inline-flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200/80 overflow-x-auto max-w-full self-start lg:self-auto">
+          <button
+            id="scope-all-btn"
+            type="button"
+            onclick="switchScope('all')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition bg-indigo-600 text-white shadow-xs"
+          >
+            Tất cả (130 câu)
+          </button>
+          <button
+            id="scope-part1-btn"
+            type="button"
+            onclick="switchScope('part1')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:text-slate-900"
+          >
+            Phần 1 (1–65)
+          </button>
+          <button
+            id="scope-part2-btn"
+            type="button"
+            onclick="switchScope('part2')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:text-slate-900"
+          >
+            Phần 2 (66–130)
+          </button>
+        </div>
+      </div>
+
+      <!-- Hàng 2: Chỉ số thống kê trực tiếp & Thanh tiến độ -->
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold">
+            <span>Tiến độ:</span>
+            <span id="stat-answered" class="text-slate-900 font-bold">0/130</span>
+          </div>
+          <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            <span>Đúng:</span>
+            <span id="stat-correct" class="font-bold">0</span>
+          </div>
+          <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold">
+            <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span>Sai:</span>
+            <span id="stat-wrong" class="font-bold">0</span>
+          </div>
+          <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold">
+            <span>Điểm:</span>
+            <span id="stat-score" class="font-extrabold">0.00</span>
+            <span class="text-indigo-400 font-medium">/10</span>
+          </div>
+        </div>
+
+        <span id="stat-percent-text" class="hidden sm:inline text-xs font-bold text-slate-500">
+          0% hoàn thành
+        </span>
+      </div>
+
+      <!-- Thanh tiến độ -->
+      <div class="mt-2 w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+        <div id="progress-bar" class="bg-indigo-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- THANH CÔNG CỤ: CHẾ ĐỘ LÀM BÀI, BỘ LỌC / AUTO-NEXT & NÚT HÀNH ĐỘNG      -->
+  <!-- ======================================================================= -->
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <!-- Bên trái: Chuyển chế độ & Tùy chọn theo chế độ -->
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Nút chọn chế độ Làm từng câu / Xem tất cả -->
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl">
+          <button
+            id="mode-single-btn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-xs"
+          >
+            Làm từng câu
+          </button>
+          <button
+            id="mode-all-btn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900"
+          >
+            Xem tất cả
+          </button>
+        </div>
+
+        <!-- Tùy chọn bật/tắt tự động chuyển câu (chỉ hiện ở chế độ Làm từng câu) -->
+        <label id="auto-advance-wrapper" class="inline-flex items-center gap-2 cursor-pointer select-none px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-slate-100 transition">
+          <input id="toggle-auto-advance" type="checkbox" class="sr-only peer" />
+          <div class="relative w-9 h-5 bg-slate-300 rounded-full peer peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></div>
+          <span class="text-xs font-semibold text-slate-700">Tự động chuyển câu khi đúng</span>
+        </label>
+
+        <!-- Thanh lọc nhanh (chỉ hiện ở chế độ Xem tất cả) -->
+        <div id="all-filter-bar" class="hidden inline-flex items-center gap-1 p-1 bg-slate-100 rounded-xl">
+          <button
+            id="filter-all-btn"
+            type="button"
+            onclick="setAllFilter('all')"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-xs"
+          >
+            Tất cả (<span id="filter-count-all">130</span>)
+          </button>
+          <button
+            id="filter-unanswered-btn"
+            type="button"
+            onclick="setAllFilter('unanswered')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900"
+          >
+            Chưa làm (<span id="filter-count-unanswered">130</span>)
+          </button>
+          <button
+            id="filter-wrong-btn"
+            type="button"
+            onclick="setAllFilter('wrong')"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900"
+          >
+            Làm sai (<span id="filter-count-wrong">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Bên phải: Các nút thao tác chính -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btn-retry-wrong"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span>Làm lại các câu sai (<span id="retry-wrong-count">0</span>)</span>
+        </button>
+
+        <button
+          id="btn-show-summary"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+          Xem tổng kết
+        </button>
+
+        <button
+          id="btn-restart"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" />
+          </svg>
+          Làm lại từ đầu
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner hiển thị khi đang ở lượt Ôn lại các câu sai -->
+    <div id="retry-banner" class="hidden mt-3 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-amber-900">
+        <span class="inline-flex w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+        <span id="retry-banner-text">Đang luyện lại các câu làm sai</span>
+      </div>
+      <button
+        id="btn-exit-retry"
+        type="button"
+        class="px-3 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold transition"
+      >
+        Quay về bộ đề đầy đủ
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- KHU VỰC NỘI DUNG CHÍNH & BẢNG ĐIỀU HƯỚNG                                -->
+  <!-- ======================================================================= -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Cột chính: Khung câu hỏi -->
+      <section class="lg:col-span-8 xl:col-span-8 space-y-4">
+        <!-- Chế độ Làm từng câu -->
+        <div id="single-view-container" class="space-y-4">
+          <div id="single-question-card"></div>
+
+          <!-- Thanh điều hướng Trước / Tiếp -->
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <button
+              id="btn-prev"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm shadow-xs transition disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+              Câu trước
+            </button>
+
+            <span id="single-counter" class="text-sm font-bold text-slate-500">
+              Câu 1 / 130
+            </span>
+
+            <button
+              id="btn-next"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xs transition disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Câu tiếp
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Gợi ý phím tắt trên máy tính -->
+          <div class="hidden sm:flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500 pt-1">
+            <span>Phím tắt: <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-slate-700">A</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-slate-700">B</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-slate-700">C</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-slate-700">D</kbd> hoặc <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-slate-700">1–4</kbd> để chọn</span>
+            <span>•</span>
+            <span><kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-slate-700">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-slate-700">→</kbd> hoặc <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-mono text-slate-700">Enter</kbd> để chuyển câu</span>
+          </div>
+        </div>
+
+        <!-- Chế độ Xem tất cả -->
+        <div id="all-view-container" class="hidden space-y-5"></div>
+      </section>
+
+      <!-- Cột phải: Bảng điều hướng câu hỏi (Desktop Sticky) -->
+      <aside class="hidden lg:block lg:col-span-4 xl:col-span-4 sticky top-36">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-800">Bảng điều hướng câu hỏi</h2>
+            <span id="nav-total-label" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">130 câu</span>
+          </div>
+          <div id="desktop-nav-grid" class="grid grid-cols-6 xl:grid-cols-7 gap-1.5 max-h-[56vh] overflow-y-auto custom-scroll p-1"></div>
+          <!-- Chú thích màu trạng thái -->
+          <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+              <span>Chưa làm</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-white ring-2 ring-indigo-600 inline-block"></span>
+              <span>Đang xem</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+              <span>Đúng</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+              <span>Sai</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- NGĂN KÉO BẢNG ĐIỀU HƯỚNG TRÊN ĐIỆN THOẠI / TABLET                       -->
+  <!-- ======================================================================= -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-40 hidden lg:hidden">
+    <div id="mobile-nav-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[88vw] bg-white shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">Bảng điều hướng</h2>
+          <p id="mobile-nav-total-label" class="text-xs text-slate-500">130 câu hỏi</p>
+        </div>
+        <button id="mobile-nav-close" type="button" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-3.5 flex-1 overflow-y-auto custom-scroll">
+        <div id="mobile-nav-grid" class="grid grid-cols-5 gap-2 p-0.5"></div>
+      </div>
+      <div class="p-3.5 border-t border-slate-200 bg-slate-50 grid grid-cols-2 gap-2 text-xs text-slate-600">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 border border-slate-300"></span>Chưa làm</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white ring-2 ring-indigo-600"></span>Đang xem</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span>Đúng</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span>Sai</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- HỘP THOẠI TỔNG KẾT KẾT QUẢ                                              -->
+  <!-- ======================================================================= -->
+  <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="summary-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md p-6 sm:p-7 text-center">
+      <button id="summary-close-x" type="button" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 mx-auto flex items-center justify-center mb-3">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+        </svg>
+      </div>
+
+      <h2 class="text-xl font-extrabold text-slate-900">Tổng kết kết quả</h2>
+      <p id="summary-subtitle" class="text-sm text-slate-500 mt-1">Tiến độ hiện tại của bạn</p>
+
+      <div class="mt-4 bg-slate-50 rounded-2xl p-4 border border-slate-200">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Điểm thang 10</div>
+        <div id="summary-score-10" class="text-4xl font-extrabold text-indigo-600 mt-1">0.00</div>
+        <div class="flex items-center justify-center gap-2 mt-1 text-sm font-semibold text-slate-700">
+          <span id="summary-fraction">0 / 130 câu đúng</span>
+          <span class="text-slate-300">•</span>
+          <span id="summary-accuracy" class="text-indigo-600 font-bold">0%</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 mt-4">
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+          <div class="text-xs text-emerald-700 font-medium">Đúng</div>
+          <div id="summary-correct" class="text-lg font-bold text-emerald-700">0</div>
+        </div>
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-3">
+          <div class="text-xs text-rose-700 font-medium">Sai</div>
+          <div id="summary-wrong" class="text-lg font-bold text-rose-700">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-100 border border-slate-200 p-3">
+          <div class="text-xs text-slate-600 font-medium">Chưa làm</div>
+          <div id="summary-unanswered" class="text-lg font-bold text-slate-700">130</div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-col gap-2.5">
+        <button
+          id="summary-retry-wrong"
+          type="button"
+          class="hidden w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm shadow-xs transition"
+        >
+          Làm lại các câu sai
+        </button>
+        <button
+          id="summary-restart-all"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xs transition"
+        >
+          Xáo trộn &amp; Làm lại từ đầu
+        </button>
+        <button
+          id="summary-close-btn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition"
+        >
+          Tiếp tục xem bài làm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- HỘP THOẠI XÁC NHẬN LÀM LẠI TỪ ĐẦU (THAY THẾ HOÀN TOÀN window.confirm)  -->
+  <!-- ======================================================================= -->
+  <div id="confirm-reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="confirm-reset-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-sm p-6 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 mx-auto flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Làm lại từ đầu?</h3>
+      <p id="confirm-reset-desc" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+        Tiến trình hiện tại của phạm vi này sẽ bị xóa và hệ thống sẽ xáo trộn một bộ đề mới.
+      </p>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button
+          id="confirm-reset-cancel"
+          type="button"
+          class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition"
+        >
+          Hủy
+        </button>
+        <button
+          id="confirm-reset-ok"
+          type="button"
+          class="py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xs transition"
+        >
+          Xáo đề mới
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Khung thông báo Toast -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ======================================================================= -->
+  <!-- MÃ NGUỒN JAVASCRIPT ỨNG DỤNG                                            -->
+  <!-- ======================================================================= -->
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. DỮ LIỆU NGUYÊN VĂN TRỌN BỘ 130 CÂU HỎI ATMMT (CÂU 1 ĐẾN CÂU 130)
+    // =========================================================================
+    const RAW_QUESTIONS = [
+      {
+        origId: 1,
+        q: "Thuật ngữ nào sau đây chỉ ra một khu vực của mạng doanh nghiệp mà nó được ngăn cách bởi tường lửa, chứa các máy chủ có thể được truy cập từ Internet và mạng nội bộ?",
+        options: ["EGP", "Intranet", "Perimeter network", "Stateless network"],
+        answer: "Perimeter network"
+      },
+      {
+        origId: 2,
+        q: "Trong mạng Windows sử dụng giao thức xác thực nào sau đây để xác thực Active Directory Domain Services (AD DS) của các client nội bộ?",
+        options: ["RADIUS", "Kerberos", "WPA2", "EAP-TLS"],
+        answer: "Kerberos"
+      },
+      {
+        origId: 3,
+        q: "Phát biểu nào sau đây là ví dụ về xác thực đa yếu tố?",
+        options: [
+          "Hệ thống yêu cầu mật khẩu và quét võng mạc để xác thực",
+          "Hệ thống sử dụng máy chủ RADIUS bên ngoài để xác thực",
+          "Hệ thống yêu cầu hai mật khẩu để xác thực",
+          "Hệ thống yêu cầu thẻ thông minh để xác thực"
+        ],
+        answer: "Hệ thống yêu cầu mật khẩu và quét võng mạc để xác thực"
+      },
+      {
+        origId: 4,
+        q: "Bạn có thể sử dụng giao thức nào sau đây để xác thực người dùng truy cập từ xa vào Windows bằng thẻ thông minh?",
+        options: ["PAP", "MS-CHAPv2", "CHAP", "EAP"],
+        answer: "EAP"
+      },
+      {
+        origId: 5,
+        q: "Phát biểu nào sau đây định nghĩa rõ nhất về xác thực người dùng đa yếu tố?",
+        options: [
+          "Xác minh danh tính của người dùng bằng việc sử dụng hai hoặc nhiều loại thông tin xác thực",
+          "Xác minh danh tính của người dùng trên tất cả các tài nguyên của mạng bằng cách đăng nhập một lần (Single Sign-On)",
+          "Xác minh danh tính người dùng trên hai thiết bị cùng một lúc",
+          "Xác minh tư cách thành viên của người dùng trong hai hoặc nhiều nhóm bảo mật"
+        ],
+        answer: "Xác minh danh tính của người dùng bằng việc sử dụng hai hoặc nhiều loại thông tin xác thực"
+      },
+      {
+        origId: 6,
+        q: "Dịch vụ nào sau đây là phương thức theo dõi hoạt động của người dùng trên mạng?",
+        options: ["Automation", "Authentication", "Authorization", "Auditing"],
+        answer: "Auditing"
+      },
+      {
+        origId: 7,
+        q: "Thuật ngữ nào sau đây mô tả một hệ thống ngăn chặn các máy tính đăng nhập vào mạng trừ khi chúng đã được cập nhật phiên bản mới nhất và có cài đặt phần mềm chống mã độc?",
+        options: ["LDAP", "NAC", "RADIUS", "TKIP-RC4"],
+        answer: "NAC"
+      },
+      {
+        origId: 8,
+        q: "Chính sách mật khẩu Windows nào bao gồm điều khoản ngăn người dùng sử dụng các mật khẩu phổ biến?",
+        options: [
+          "Mật khẩu phải đáp ứng các yêu cầu phức tạp",
+          "Thời hạn mật khẩu tối đa",
+          "Thực thi lịch sử mật khẩu",
+          "Độ dài mật khẩu tối thiểu"
+        ],
+        answer: "Mật khẩu phải đáp ứng các yêu cầu phức tạp"
+      },
+      {
+        origId: 9,
+        q: "Giao thức bảo mật nào sau đây có thể xác thực người dùng mà không cần truyền mật khẩu của họ qua mạng?",
+        options: ["TKIP", "802.1X", "Kerberos", "LDAP"],
+        answer: "Kerberos"
+      },
+      {
+        origId: 10,
+        q: "Yếu tố xác thực nào sau đây là ví dụ về something you know?",
+        options: ["A smartcard", "A fingerprint", "A password", "A finger gesture"],
+        answer: "A password"
+      },
+      {
+        origId: 11,
+        q: "Kết hợp các yếu tố \"something you know, something you have và something you are\" để cung cấp quyền truy cập vào tài nguyên mạng được bảo mật là định nghĩa về loại xác thực nào sau đây?",
+        options: ["Multimetric", "Multisegment", "Multifactor", "Multifiltered"],
+        answer: "Multifactor"
+      },
+      {
+        origId: 12,
+        q: "Phát biểu nào sau đây mô tả đúng nhất kịch bản chính của việc sử dụng TACACS+?",
+        options: [
+          "TACACS+ được thiết kế để cung cấp các dịch vụ authentication, authorization và accounting cho các bộ định tuyến (router) và các bộ chuyển mạch (switch) của mạng",
+          "TACACS+ được thiết kế để cung cấp các dịch vụ authentication, authorization và accounting cho các mạng không dây",
+          "TACACS+ được thiết kế để cung cấp các dịch vụ authentication, authorization và accounting cho dịch vụ Active Directory",
+          "TACACS+ được thiết kế để cung cấp các dịch vụ authentication, authorization và accounting cho người dùng quay số từ xa"
+        ],
+        answer: "TACACS+ được thiết kế để cung cấp các dịch vụ authentication, authorization và accounting cho các bộ định tuyến (router) và các bộ chuyển mạch (switch) của mạng"
+      },
+      {
+        origId: 13,
+        q: "Phát biểu nào sau đây mô tả đúng nhất về sinh trắc học?",
+        options: ["Something you do", "Something you know", "Something you have", "Something you are"],
+        answer: "Something you are"
+      },
+      {
+        origId: 14,
+        q: "Phát biểu nào sau đây là ví dụ về xác thực cục bộ?",
+        options: [
+          "Hệ thống xác thực người dùng mà không cần kết nối mạng",
+          "Hệ thống sử dụng máy chủ RADIUS bên ngoài để xác thực",
+          "Hệ thống sử dụng giao thức Kerberos để xác thực",
+          "Hệ thống yêu cầu mật khẩu và quét võng mạc để xác thực"
+        ],
+        answer: "Hệ thống xác thực người dùng mà không cần kết nối mạng"
+      },
+      {
+        origId: 15,
+        q: "Công nghệ nào sau đây có thể duy trì cơ sở dữ liệu tài khoản mà nhiều máy chủ truy cập từ xa có thể sử dụng để xác thực người dùng từ xa?",
+        options: ["NGFW", "IDS", "RADIUS", "NAS"],
+        answer: "RADIUS"
+      },
+      {
+        origId: 16,
+        q: "Điện thoại thông minh mới của bạn cho phép bạn định cấu hình màn hình khóa bằng hình ảnh của chồng bạn, trên đó bạn dùng ngón tay vẽ mắt, mũi và miệng để mở khóa điện thoại. Đây là ví dụ về yếu tố xác thực nào sau đây?",
+        options: ["Something you do", "Something you have", "Something you know", "Something you are"],
+        answer: "Something you do"
+      },
+      {
+        origId: 17,
+        q: "Khi người dùng cung cấp mật khẩu để đăng nhập vào máy chủ, hành động nào sau đây mà người dùng thực hiện?",
+        options: ["Accounting", "Authorization", "Authentication", "Auditing"],
+        answer: "Authentication"
+      },
+      {
+        origId: 18,
+        q: "Yếu tố xác thực nào sau đây là ví dụ về something you do?",
+        options: ["A password", "A fingerprint", "A smartcard", "A finger gesture"],
+        answer: "A finger gesture"
+      },
+      {
+        origId: 19,
+        q: "Phát biểu nào sau đây về RADIUS và TACACS+ là đúng?",
+        options: [
+          "Theo mặc định, RADIUS sử dụng UDP và TACACS+ sử dụng TCP",
+          "Theo mặc định, RADIUS sử dụng TCP và TACACS+ sử dụng UDP",
+          "Theo mặc định, cả RADIUS và TACACS+ đều sử dụng TCP",
+          "Theo mặc định, cả RADIUS và TACACS+ đều sử dụng UDP"
+        ],
+        answer: "Theo mặc định, RADIUS sử dụng UDP và TACACS+ sử dụng TCP"
+      },
+      {
+        origId: 20,
+        q: "Yếu tố xác thực nào sau đây là ví dụ về something you are?",
+        options: ["A password", "A fingerprint", "A smartcard", "A finger gesture"],
+        answer: "A fingerprint"
+      },
+      {
+        origId: 21,
+        q: "Yếu tố nào sau đây là một cách triển khai Network Access Control (NAC)?",
+        options: ["LDAP", "RADIUS", "802.1X", "TACACS+"],
+        answer: "802.1X"
+      },
+      {
+        origId: 22,
+        q: "Khi người dùng vuốt thẻ thông minh qua đầu đọc để đăng nhập vào máy tính xách tay, hành động nào sau đây mà người dùng thực hiện?",
+        options: ["Auditing", "Accounting", "Authentication", "Authorization"],
+        answer: "Authentication"
+      },
+      {
+        origId: 23,
+        q: "Khóa mới trên cửa trung tâm dữ liệu của công ty bạn yêu cầu bạn cung cấp mã PIN. Khóa sử dụng loại yếu tố xác thực nào sau đây?",
+        options: ["Something you are", "Something you have", "Something you know", "Something you do"],
+        answer: "Something you know"
+      },
+      {
+        origId: 24,
+        q: "Tiêu chuẩn nào sau đây cung cấp dịch vụ Authentication, Authorization, và Accounting (AAA) cho các bộ định tuyến (router) và các bộ chuyển mạch (switch) của mạng?",
+        options: ["LDAP", "RADIUS", "Kerberos", "TACACS+"],
+        answer: "TACACS+"
+      },
+      {
+        origId: 25,
+        q: "Thuật ngữ nào sau đây đề cập đến quá trình xác định xem người dùng có phải là thành viên của một nhóm được cung cấp quyền truy cập vào một tài nguyên mạng cụ thể hay không?",
+        options: ["Accounting", "Authentication", "Authorization", "Access control"],
+        answer: "Authorization"
+      },
+      {
+        origId: 26,
+        q: "Kẻ xâm nhập đã triển khai một điểm truy cập giả mạo trên mạng không dây của công ty bạn và đang sử dụng nó để truy cập các lưu lượng truy cập được tạo bởi những người dùng vô tình kết nối với nó. Tên của kiểu tấn công này là gì?",
+        options: ["Spoofing", "War driving", "Social networking", "Evil twin"],
+        answer: "Evil twin"
+      },
+      {
+        origId: 27,
+        q: "Phương pháp nào sau đây hiệu quả trong việc ngăn chặn dữ liệu nhạy cảm bị xâm phạm thông qua Social engineering?",
+        options: [
+          "Triển khai chương trình giáo dục người dùng và chính sách của công ty",
+          "Cài đặt sản phẩm phần mềm chống vi-rút trên tất cả các máy trạm của người dùng",
+          "Cài đặt tường lửa giữa mạng nội bộ và Internet",
+          "Sử dụng IPSec để mã hóa tất cả lưu lượng truy cập mạng"
+        ],
+        answer: "Triển khai chương trình giáo dục người dùng và chính sách của công ty"
+      },
+      {
+        origId: 28,
+        q: "Yếu tố xác thực nào sau đây là ví dụ về something you have?",
+        options: ["A fingerprint", "A smartcard", "A password", "A finger gesture"],
+        answer: "A smartcard"
+      },
+      {
+        origId: 29,
+        q: "Yếu tố nào trong bộ ba Bảo mật-Tính toàn vẹn-Tính khả dụng (Confidentiality-Integrity-Availability [CIA]) ngăn chặn việc sửa đổi trái phép dữ liệu được bảo vệ?",
+        options: ["Confidentiality", "Integrity", "Availability", "Không phải các yếu tố trên"],
+        answer: "Integrity"
+      },
+      {
+        origId: 30,
+        q: "Chữ viết tắt nào sau đây mô tả một sản phẩm kết hợp giám sát các sự kiện bảo mật theo thời gian thực và tự động phân tích thông tin sự kiện thu thập được?",
+        options: ["SEIM", "SNMP", "SIEM", "SEM/SIM"],
+        answer: "SIEM"
+      },
+      {
+        origId: 31,
+        q: "Trong một số trường hợp, quản trị viên mạng tạo ra các máy tính có chức năng như một mục tiêu để lôi kéo những kẻ tấn công nhưng không cung cấp quyền truy cập vào bất kỳ dịch vụ hoặc thông tin nhạy cảm hợp pháp nào. Thuật ngữ nào sau đây được dùng để mô tả kỹ thuật này?",
+        options: ["Spoofing", "DMZ", "Root guard", "Honeypot"],
+        answer: "Honeypot"
+      },
+      {
+        origId: 32,
+        q: "Honeypots và honeynets thuộc phân loại thiết bị hoặc kỹ thuật nào sau đây?",
+        options: [
+          "Mitigation techniques (Kỹ thuật giảm thiểu)",
+          "Network attacks",
+          "Switch port protection types",
+          "Firewall filters"
+        ],
+        answer: "Mitigation techniques (Kỹ thuật giảm thiểu)"
+      },
+      {
+        origId: 33,
+        q: "Loại máy chủ nào sau đây thường được tìm thấy trong mạng con được sàng lọc (screened subnet)?",
+        options: ["DHCP servers", "Domain controllers", "Web servers", "Database servers"],
+        answer: "Web servers"
+      },
+      {
+        origId: 34,
+        q: "Thuật ngữ nào sau đây đề cập đến quá trình hệ thống theo dõi hoạt động mạng của người dùng?",
+        options: ["Access control", "Authentication", "Authorization", "Accounting"],
+        answer: "Accounting"
+      },
+      {
+        origId: 35,
+        q: "Khi bắt đầu vị trí mới là quản trị viên mạng, Alice được cấp hai tài khoản người dùng. Một tài khoản dành cho các hoạt động của người dùng thông thường và một tài khoản khác có các quyền bổ sung cần thiết để Alice thực hiện các tác vụ quản trị. Đây là ví dụ về khái niệm bảo mật nào sau đây?",
+        options: ["Multifactor authentication", "Zero-day", "Least privilege", "Defense in depth"],
+        answer: "Least privilege"
+      },
+      {
+        origId: 36,
+        q: "Điều nào sau đây là thực tiễn mà kiến trúc zero trust (không tin cậy) được thiết kế để chống lại?",
+        options: ["Lateral movement", "Zero-day vulnerabilities", "External threats", "Deauthentication"],
+        answer: "Lateral movement"
+      },
+      {
+        origId: 37,
+        q: "Loại tấn công nào sau đây nhằm vào các máy khách sử dụng mạng không dây?",
+        options: ["Deauthentication", "Logic bomb", "Wifi attack", "ARP poisoning"],
+        answer: "Deauthentication"
+      },
+      {
+        origId: 38,
+        q: "Loại tấn công nào sau đây có thể được kẻ xâm nhập sử dụng để truy cập vào mạng không dây bất chấp sự bảo vệ của bộ lọc MAC?",
+        options: ["Brute-force", "Spoofing", "DNS poisoning", "War driving"],
+        answer: "Spoofing"
+      },
+      {
+        origId: 39,
+        q: "Loại tấn công nào sau đây có thể khiến hành động kết nối với trang web Internet mong muốn của người dùng bị chuyển hướng sang trang web của kẻ tấn công?",
+        options: ["Brute-force", "Evil twin", "War driving", "DNS poisoning"],
+        answer: "DNS poisoning"
+      },
+      {
+        origId: 40,
+        q: "Khi kiểm thử ứng dụng mới do mình thiết kế, Ralph đã phát hiện ra rằng nó có một điểm yếu có thể cho phép kẻ tấn công có toàn quyền truy cập quản trị. Thuật ngữ nào mô tả điểm yếu này?",
+        options: ["Mitigation", "Exploit", "Vulnerability", "Honeypot"],
+        answer: "Vulnerability"
+      },
+      {
+        origId: 41,
+        q: "Loại tấn công nào sau đây không yêu cầu thiết bị máy tính?",
+        options: ["Denial-of-Service", "Social engineering", "Brute-force", "Dictionary"],
+        answer: "Social engineering"
+      },
+      {
+        origId: 42,
+        q: "Phát biểu nào sau đây mô tả đúng nhất về brute-force attack?",
+        options: [
+          "Kẻ tấn công bẻ khóa mật khẩu bằng cách thử hàng nghìn lần các mật khẩu suy đoán",
+          "Kẻ tấn công phá cửa trung tâm dữ liệu",
+          "Kẻ tấn công sử dụng máy tính zombie để làm tràn lưu lượng truy cập vào máy chủ",
+          "Kẻ tấn công triển khai điểm truy cập trái phép trên mạng không dây"
+        ],
+        answer: "Kẻ tấn công bẻ khóa mật khẩu bằng cách thử hàng nghìn lần các mật khẩu suy đoán"
+      },
+      {
+        origId: 43,
+        q: "Khi người dùng vuốt ngón tay qua máy quét dấu vân tay để đăng nhập vào máy tính xách tay, hành động nào sau đây mà người dùng thực hiện?",
+        options: ["Auditing", "Accounting", "Authentication", "Authorization"],
+        answer: "Authentication"
+      },
+      {
+        origId: 44,
+        q: "Thường xuyên cập nhật và vá lỗi hệ điều hành cho các máy tính trong mạng là một quy trình giảm thiểu quan trọng đối với vấn đề bảo mật nào sau đây?",
+        options: ["Denial-of-Service attacks", "Social engineering", "Port security", "Malware"],
+        answer: "Malware"
+      },
+      {
+        origId: 45,
+        q: "Phát biểu nào sau đây mô tả đúng nhất về mạng không dây sử dụng geofencing làm cơ chế bảo mật?",
+        options: [
+          "Mạng không dây cho phép khách hàng xác thực chỉ khi cường độ tín hiệu kết nối của họ ổn định",
+          "Mạng không dây yêu cầu người dùng đăng nhập vào hệ thống có dây trước khi họ có thể xác thực trên thiết bị không dây",
+          "Mạng không dây yêu cầu người dùng phải có tài khoản Active Directory nằm trong trang web cục bộ",
+          "Mạng không dây yêu cầu người dùng nhập Service Set Identifier (SSID) cục bộ trước khi họ có thể xác thực"
+        ],
+        answer: "Mạng không dây cho phép khách hàng xác thực chỉ khi cường độ tín hiệu kết nối của họ ổn định"
+      },
+      {
+        origId: 46,
+        q: "Một trong những nguyên tắc cơ bản của \"network device hardening\" là sử dụng các giao thức bảo mật. Đề xuất nào sau đây tuân thủ nguyên tắc này?",
+        options: [
+          "Sử dụng SSH thay vì Telnet",
+          "Sử dụng WEP thay vì WPA2",
+          "Sử dụng TKIP thay vì AES",
+          "Sử dụng HTTP thay vì HTTPS"
+        ],
+        answer: "Sử dụng SSH thay vì Telnet"
+      },
+      {
+        origId: 47,
+        q: "Bạn nên cân nhắc tắt các cổng không sử dụng như một biện pháp phòng ngừa an toàn trên loại thiết bị nào sau đây?",
+        options: ["Hubs", "Switches", "Repeater", "Wireless Access Points"],
+        answer: "Switches"
+      },
+      {
+        origId: 48,
+        q: "Vì lý do nào mà việc vô hiệu hóa tính năng broadcast Service Set Identifier (SSID) của mạng không dây để ngăn chặn truy cập trái phép là một phương pháp \"device hardening\" tương đối yếu?",
+        options: [
+          "Kẻ tấn công có thể bắt các gói tin được truyền qua mạng không dây và đọc SSID từ chúng",
+          "Những kẻ tấn công có cách kết nối vào mạng mà không cần SSID",
+          "SSID của mỗi điểm truy cập đều được in trên nhãn ở mặt sau thiết bị",
+          "Kẻ tấn công có phần mềm có thể dễ dàng đoán SSID của mạng"
+        ],
+        answer: "Kẻ tấn công có thể bắt các gói tin được truyền qua mạng không dây và đọc SSID từ chúng"
+      },
+      {
+        origId: 49,
+        q: "Phát biểu nào sau đây không thể được coi là chính sách \"server hardening\"?",
+        options: [
+          "Tạo tài khoản người dùng đặc quyền",
+          "Vô hiệu hóa các dịch vụ không cần thiết",
+          "Vô hiệu hóa các cổng TCP và UDP không sử dụng",
+          "Nâng cấp firmware"
+        ],
+        answer: "Tạo tài khoản người dùng đặc quyền"
+      },
+      {
+        origId: 50,
+        q: "Thuật ngữ nào sau đây đề cập đến quá trình xác nhận danh tính của người dùng bằng cách kiểm tra thông tin xác thực cụ thể?",
+        options: ["Accounting", "Authorization", "Access control", "Authentication"],
+        answer: "Authentication"
+      },
+      {
+        origId: 51,
+        q: "Phát biểu nào sau đây không phải là một phương pháp \"hardening Wireless Access Point (WAP)\"?",
+        options: ["Upgrading firmware", "Deauthentication", "Changing default credentials", "Generating new Pre-Shared Keys"],
+        answer: "Deauthentication"
+      },
+      {
+        origId: 52,
+        q: "Việc tạo chính sách hướng dẫn người dùng tránh sử dụng các mật khẩu có chứa thông tin thường được chia sẻ, chẳng hạn như ngày sinh, tên của trẻ em và thú cưng, là ví dụ về điều nào sau đây?",
+        options: ["Access control", "Mitigation techniques", "Network hardening", "Multifactor authentication"],
+        answer: "Mitigation techniques"
+      },
+      {
+        origId: 53,
+        q: "Tài khoản người dùng quản trị mặc định nào sau đây được tìm thấy trong hệ điều hành Linux?",
+        options: ["admin", "Administrator", "root", "Control"],
+        answer: "root"
+      },
+      {
+        origId: 54,
+        q: "Phương pháp \"network segmentation\" nào sau đây có thể ngăn chặn những kẻ xâm nhập đạt được toàn quyền truy cập vào mạng?",
+        options: ["NAC", "ACL", "VLAN", "MZD"],
+        answer: "VLAN"
+      },
+      {
+        origId: 55,
+        q: "Loại kỹ thuật giảm thiểu (mitigation techniques) nào sau đây không áp dụng được cho máy chủ?",
+        options: ["File integrity monitoring", "Role separation", "Applying ACLs", "DHCP snooping"],
+        answer: "DHCP snooping"
+      },
+      {
+        origId: 56,
+        q: "Dịch vụ nào sau đây được cung cấp bởi Access Control List (ACL)?",
+        options: ["Auditing", "Accounting", "Authentication", "Authorization"],
+        answer: "Authorization"
+      },
+      {
+        origId: 57,
+        q: "Thuật ngữ nào sau đây mô tả kỹ thuật giảm thiểu mối đe dọa khi triển khai các ứng dụng và dịch vụ riêng lẻ trên các máy chủ ảo để không có nhiều ứng dụng và dịch vụ gặp nguy hiểm cùng một lúc, thay vì triển khai nhiều ứng dụng trên một máy chủ?",
+        options: ["Role separation", "Geofencing", "VLAN hopping", "Network segmentation"],
+        answer: "Role separation"
+      },
+      {
+        origId: 58,
+        q: "Giao thức Virtual Private Network (VPN) nào sau đây không cung cấp mã hóa trong đường hầm (tunnel)?",
+        options: ["IPSec", "PPTP", "L2TP", "SSL"],
+        answer: "L2TP"
+      },
+      {
+        origId: 59,
+        q: "Tường lửa của máy chủ được định cấu hình bằng chính sách mặc định không cho phép bất kỳ người dùng nào truy cập từ xa vào máy chủ trừ khi quản trị viên tạo quy tắc cấp cho họ quyền truy cập. Thuật ngữ nào sau đây mô tả chính sách mặc định này?",
+        options: ["Explicit allow", "Explicit deny", "Implicit allow", "Implicit deny"],
+        answer: "Implicit deny"
+      },
+      {
+        origId: 60,
+        q: "Phát biểu nào sau đây về DHCP snooping là không đúng?",
+        options: [
+          "DHCP snooping ngăn chặn DNS cache poisoning",
+          "DHCP snooping phát hiện các máy chủ DHCP giả mạo",
+          "DHCP snooping được triển khai trong các thiết bị chuyển mạch mạng",
+          "DHCP snooping loại bỏ các thông điệp DHCP đến qua cổng không chính xác"
+        ],
+        answer: "DHCP snooping ngăn chặn DNS cache poisoning"
+      },
+      {
+        origId: 61,
+        q: "Tính năng Dynamic Host Configuration Protocol (DHCP) snooping hoạt động ở lớp nào của mô hình Open Systems Interconnection (OSI)?",
+        options: ["Application", "Network", "Transport", "Data link"],
+        answer: "Data link"
+      },
+      {
+        origId: 62,
+        q: "Chức năng nào sau đây không thể thực hiện được bằng cách sử dụng chữ ký số?",
+        options: ["Integrity", "Segmentation", "Nonrepudiation", "Authentication"],
+        answer: "Segmentation"
+      },
+      {
+        origId: 63,
+        q: "Loại bản vá nào sau đây thường được áp dụng cho thiết bị phần cứng?",
+        options: ["Firmware updates", "Driver updates", "Feature changes", "Vulnerability patches"],
+        answer: "Firmware updates"
+      },
+      {
+        origId: 64,
+        q: "Bản phát hành phần mềm nào sau đây là bản sửa lỗi được thiết kế để giải quyết một vấn đề cụ thể?",
+        options: ["An upgrade", "An update", "A patch", "A service pack"],
+        answer: "A patch"
+      },
+      {
+        origId: 65,
+        q: "Bằng cách nào mà việc lọc địa chỉ Media Access Control (MAC) làm tăng tính bảo mật của Wireless Local Area Network (WLAN)?",
+        options: [
+          "Bằng cách chỉ cho phép các thiết bị có địa chỉ MAC được chỉ định kết nối với điểm truy cập",
+          "Bằng cách ngăn chặn các điểm truy cập phát đi sự hiện diện của chúng",
+          "Bằng cách cho phép lưu lượng được gửi đến hoặc từ các địa chỉ MAC cụ thể thông qua tường lửa Internet",
+          "Bằng cách thay thế địa chỉ MAC đã đăng ký bằng địa chỉ MAC chưa đăng ký trong các gói mạng"
+        ],
+        answer: "Bằng cách chỉ cho phép các thiết bị có địa chỉ MAC được chỉ định kết nối với điểm truy cập"
+      },
+      {
+        origId: 66,
+        q: "Thuật ngữ nào sau đây mô tả đúng nhất về tính năng geofencing?",
+        options: ["Something you do", "Something you know", "Something you have", "Somewhere you are"],
+        answer: "Somewhere you are"
+      },
+      {
+        origId: 67,
+        q: "Lọc MAC là phương pháp kiểm soát truy cập được sử dụng bởi loại thiết bị phần cứng nào sau đây?",
+        options: ["Domain controller", "RADIUS server", "Wireless Access Point", "Smartcards"],
+        answer: "Wireless Access Point"
+      },
+      {
+        origId: 68,
+        q: "Công nghệ nào sau đây sử dụng Access Control List (ACL) để hạn chế việc truy cập vào tài nguyên mạng?",
+        options: ["WAS", "LDAP", "NTFS", "Kerberos"],
+        answer: "NTFS"
+      },
+      {
+        origId: 69,
+        q: "Alice là một nhà tư vấn làm việc tại văn phòng của bạn, người đã được cấp Secure Set Identifier (SSID) và cụm mật khẩu cho mạng không dây của công ty, nhưng cô ấy không thể kết nối máy tính xách tay của mình với mạng không dây của công ty. Biện pháp bảo mật nào sau đây có thể đã ngăn cô ấy kết nối?",
+        options: ["Geofencing", "Vô hiệu hóa SSID broadcast", "MAC filtering", "Sử dụng WPA2"],
+        answer: "MAC filtering"
+      },
+      {
+        origId: 70,
+        q: "Ví dụ nào sau đây là mô tả đúng nhất về captive portal trên mạng không dây?",
+        options: [
+          "Một trang web mà người dùng phải tương tác trước khi được cấp quyền truy cập vào mạng không dây",
+          "Cổng switch dùng để kết nối với các switch khác",
+          "Một loạt hai cánh cửa mà mọi người phải đi qua trước khi có thể vào một không gian an toàn",
+          "Một trang web thông báo rằng máy tính của người dùng đã bị khóa và sẽ chỉ được mở khóa sau khi thanh toán phí"
+        ],
+        answer: "Một trang web mà người dùng phải tương tác trước khi được cấp quyền truy cập vào mạng không dây"
+      },
+      {
+        origId: 71,
+        q: "Người dùng cố gắng kết nối với điểm phát sóng WiFi trong quán cà phê sẽ được đưa đến một trang web yêu cầu người dùng chấp nhận End User License Agreement (EULA) trước khi được cấp quyền truy cập vào mạng. Thuật ngữ nào sau đây là thuật ngữ cho sự sắp xếp như vậy?",
+        options: ["Root guard", "Ransomware", "Port security", "Captive portal"],
+        answer: "Captive portal"
+      },
+      {
+        origId: 72,
+        q: "Thuật ngữ nào mô tả cho kỹ thuật chuyển mạch \"port isolation\"?",
+        options: ["Screened subnet", "Frame relay", "Site-to-Site VPN", "Private VLAN"],
+        answer: "Private VLAN"
+      },
+      {
+        origId: 73,
+        q: "Phát biểu nào sau đây là phát biểu đúng về VLAN mặc định của bộ chuyển mạch (switch)?",
+        options: [
+          "Không thể xóa VLAN mặc định trên bộ chuyển mạch",
+          "Quản trị viên phải tạo VLAN mặc định khi định cấu hình bộ chuyển mạch mới",
+          "VLAN mặc định trên hầu hết các thiết bị chuyển mạch được chỉ định là Vlan 0",
+          "Có thể đổi tên VLAN mặc định trên bộ chuyển mạch"
+        ],
+        answer: "Không thể xóa VLAN mặc định trên bộ chuyển mạch"
+      },
+      {
+        origId: 74,
+        q: "Control plane policing (CPP hoặc CoPP) là một tính năng trên một số bộ định tuyến (router) và bộ chuyển mạch (switch) nhằm giới hạn tốc độ lưu lượng truy cập trên bộ xử lý của thiết bị, để ngăn chặn các cuộc tấn công từ chối dịch vụ (DoS) và trinh sát, tính năng này sử dụng công nghệ nào sau đây?",
+        options: ["RA Guard", "IPSec", "802.1X", "QoS"],
+        answer: "QoS"
+      },
+      {
+        origId: 75,
+        q: "Giao thức Virtual Private Network (VPN) nào sau đây thường được coi là lỗi thời?",
+        options: ["IPSec", "L2TP", "PPTP", "SSL/TLS"],
+        answer: "PPTP"
+      },
+      {
+        origId: 76,
+        q: "Role separation là một kỹ thuật giảm thiểu mối đe dọa được áp dụng cho loại thành phần mạng nào sau đây?",
+        options: ["Wireless Access Points (WAPs)", "Switches", "Routers", "Servers"],
+        answer: "Servers"
+      },
+      {
+        origId: 77,
+        q: "Yếu tố nào sau đây phải giống nhau ở cả máy khách và máy chủ để thiết lập kết nối Wide Area Network (WAN) từ xa?",
+        options: ["Phương thức xác thực", "Loại WAN", "Giao thức ở lớp Data Link", "Cả ba đáp án trên"],
+        answer: "Cả ba đáp án trên"
+      },
+      {
+        origId: 78,
+        q: "Giao thức nào sau đây không phải là giao thức thường được sử dụng để bảo mật thông tin liên lạc giữa máy chủ web và trình duyệt web?",
+        options: ["TLS", "SSL", "SSH", "DTLS"],
+        answer: "SSH"
+      },
+      {
+        origId: 79,
+        q: "Loại kết nối Virtual Private Network (VPN) nào sau đây là giải pháp tốt nhất để cho phép khách hàng truy cập vào mạng công ty của bạn nhưng có hạn chế?",
+        options: ["Host-to-host", "Host-to-site", "Site-to-site", "Extranet"],
+        answer: "Extranet"
+      },
+      {
+        origId: 80,
+        q: "Giao thức nào sau đây không được sử dụng để điều khiển máy tính từ xa?",
+        options: ["SSH", "RDP", "TFTP", "Telnet"],
+        answer: "TFTP"
+      },
+      {
+        origId: 81,
+        q: "Dịch vụ nào sau đây được cung cấp bởi Remote Desktop Protocol (RDP)?",
+        options: [
+          "Thin client computing",
+          "Clientless virtual private networking",
+          "Encrypted tunneling",
+          "Unauthenticated file transfers"
+        ],
+        answer: "Thin client computing"
+      },
+      {
+        origId: 82,
+        q: "Loại kết nối Virtual Private Network (VPN) nào sau đây là giải pháp tốt nhất để kết nối văn phòng chi nhánh với trụ sở công ty?",
+        options: ["Extranet", "Host-to-site", "Host-to-host", "Site-to-site"],
+        answer: "Site-to-site"
+      },
+      {
+        origId: 83,
+        q: "Giao thức truy cập từ xa nào sau đây cung cấp cho người dùng toàn quyền kiểm soát đồ họa trên máy tính Windows?",
+        options: ["Telnet", "SSH", "TFTP", "RDP"],
+        answer: "RDP"
+      },
+      {
+        origId: 84,
+        q: "Loại lưu lượng nào sau đây bắt nguồn từ Remote Desktop Protocol (RDP)?",
+        options: ["Display information", "Keystrokes", "Mouse movements", "Cả ba đáp án trên"],
+        answer: "Cả ba đáp án trên"
+      },
+      {
+        origId: 85,
+        q: "Loại lưu lượng nào sau đây được truyền bởi Virtual Network Computing (VNC)?",
+        options: ["Display information", "Keystrokes", "Mouse movements", "Cả ba đáp án trên"],
+        answer: "Cả ba đáp án trên"
+      },
+      {
+        origId: 86,
+        q: "Loại lưu lượng nào sau đây bắt nguồn từ Telnet?",
+        options: ["Keystrokes", "Mouse movements", "Application data", "Cả ba đáp án trên"],
+        answer: "Keystrokes"
+      },
+      {
+        origId: 87,
+        q: "Phát biểu nào sau đây mô tả chức năng chính của Remote Desktop Gateway?",
+        options: [
+          "Cho phép người dùng từ xa bên ngoài mạng truy cập vào các máy trạm bên trong mạng",
+          "Cung cấp cho nhiều người dùng quyền truy cập máy khách Remote Desktop vào một máy trạm",
+          "Cung cấp một máy khách Remote Desktop duy nhất có khả năng truy cập đồng thời vào nhiều máy trạm",
+          "Cho phép người dùng từ xa truy cập vào máy trạm mà không cần máy khách Remote Desktop"
+        ],
+        answer: "Cho phép người dùng từ xa bên ngoài mạng truy cập vào các máy trạm bên trong mạng"
+      },
+      {
+        origId: 88,
+        q: "Phát biểu nào sau đây về in-band management và out-of-band management là đúng?",
+        options: [
+          "Các công cụ out-of-band management cho phép bạn cài đặt lại hệ điều hành trên máy tính từ xa và Telnet, Secure Shell (SSH), Virtual Network Computing (VNC) là các công cụ in-band management",
+          "Các công cụ out-of-band management không cung cấp quyền truy cập vào firmware BIOS hoặc UEFI của hệ thống từ xa",
+          "Telnet, Secure Shell (SSH) và Virtual Network Computing (VNC) là các công cụ out-of-band management",
+          "Để thực hiện out-of-band management trên một thiết bị, thiết bị đó phải có địa chỉ IP"
+        ],
+        answer: "Các công cụ out-of-band management cho phép bạn cài đặt lại hệ điều hành trên máy tính từ xa và Telnet, Secure Shell (SSH), Virtual Network Computing (VNC) là các công cụ in-band management"
+      },
+      {
+        origId: 89,
+        q: "Phát biểu nào sau đây là định nghĩa phù hợp nhất về out-of-band management?",
+        options: [
+          "Out-of-band management là một phương pháp quản lý các thiết bị mạng bằng cách sử dụng một kết nối khác với mạng sản xuất mà thiết bị đang được kết nối",
+          "Out-of-band management là phương pháp truy cập các thiết bị mạng từ một địa điểm từ xa",
+          "Out-of-band management là phương pháp truy cập các thiết bị mạng bằng kết nối cáp trực tiếp",
+          "Out-of-band management là phương pháp truy cập các thiết bị mạng bằng bất kỳ công cụ nào hoạt động trên mạng sản xuất mà thiết bị được kết nối"
+        ],
+        answer: "Out-of-band management là một phương pháp quản lý các thiết bị mạng bằng cách sử dụng một kết nối khác với mạng sản xuất mà thiết bị đang được kết nối"
+      },
+      {
+        origId: 90,
+        q: "Máy tính cần có thành phần nào để thiết lập kết nối Transmission Control Protocol/Internet Protocol (TCP/IP) từ xa?",
+        options: ["Kết nối lớp vật lý, Cấu hình TCP/IP", "Các giao thức chung", "Phần mềm Remote và Host", "Cả ba đáp án trên"],
+        answer: "Cả ba đáp án trên"
+      },
+      {
+        origId: 91,
+        q: "Chức năng nào sau đây không phải do TACACS+ cung cấp?",
+        options: ["Accounting", "Authentication", "Authorization", "Administration"],
+        answer: "Administration"
+      },
+      {
+        origId: 92,
+        q: "Trong kết nối Virtual Private Network (VPN) site-to-site, tổ hợp thiết bị đầu cuối nào sau đây có nhiều khả năng liên quan nhất?",
+        options: ["Hai VPN Concentrator", "Hai máy trạm", "Máy trạm và máy chủ", "Máy trạm và VPN Concentrator"],
+        answer: "Hai VPN Concentrator"
+      },
+      {
+        origId: 93,
+        q: "Trong trung tâm dữ liệu của một công ty liên quan đến dữ liệu nhạy cảm của chính phủ, tất cả các máy chủ đều có thẻ kim loại được bấm giữ để đóng các vỏ máy. Tất cả các giá đỡ phần cứng đều được khóa trong các tủ có mặt trước trong suốt. Tất cả các đường cáp đều được lắp đặt trong các ống dẫn trong suốt. Đây đều là những ví dụ của biện pháp an toàn vật lý nào sau đây?",
+        options: ["Geofencing", "Asset tracking", "Tamper detection", "Port security"],
+        answer: "Tamper detection"
+      },
+      {
+        origId: 94,
+        q: "Trong các loại kết nối sau đây, hai loại kết nối Virtual Private Network (VPN) Transport Layer Security/Secure Sockets Layer (TLS/SSL) phổ biến nhất là hai loại nào?",
+        options: ["TLS/SSL portal, tunnel", "TLS/SSL client, tunnel", "TLS/SSL client, portal", "TLS/SSL gateway, tunnel"],
+        answer: "TLS/SSL portal, tunnel"
+      },
+      {
+        origId: 95,
+        q: "Biện pháp nào sau đây ngăn chặn những cá nhân không có thẩm quyền xâm nhập vào một vị trí nhạy cảm, chẳng hạn như trung tâm dữ liệu?",
+        options: ["Key fobs", "Biometric scans", "Identification badges", "Cả ba đáp án trên"],
+        answer: "Cả ba đáp án trên"
+      },
+      {
+        origId: 96,
+        q: "Nhiều bộ chuyển mạch (switch) và bộ định tuyến (router) được quản lý bao gồm một cổng console để truy cập quản trị, qua đó bạn có thể kết nối máy tính xách tay và chạy chương trình terminal để truy cập vào giao diện của thiết bị. Thuật ngữ nào sau đây là thuật ngữ phù hợp nhất cho dạng truy cập vào thiết bị này?",
+        options: ["In-band", "Out-of-band", "Client-to-site", "BYOD"],
+        answer: "Out-of-band"
+      },
+      {
+        origId: 97,
+        q: "Phát biểu nào sau đây về việc chạy một kết nối Virtual Private Network (VPN) site-to-site để kết nối hai Local Area Network (LAN) ở xa lại với nhau, thay vì sử dụng một kết nối Wide Area Network (WAN), nói chung là đúng?",
+        options: ["VPN nhanh hơn", "VPN tiết kiệm hơn", "VPN kém an toàn hơn", "VPN khó bảo trì hơn"],
+        answer: "VPN tiết kiệm hơn"
+      },
+      {
+        origId: 98,
+        q: "Ví dụ nào sau đây là ví dụ về out-of-band device management?",
+        options: [
+          "Thiết lập kết nối modem point-to-point",
+          "Kết nối các cổng chuyên dụng trên mỗi thiết bị với một switch riêng",
+          "Cắm laptop vào cổng console",
+          "Cả ba đáp án trên"
+        ],
+        answer: "Cả ba đáp án trên"
+      },
+      {
+        origId: 99,
+        q: "Phát biểu nào sau đây không phải là lợi thế của sản phẩm Virtual Network Computing (VNC) terminal emulation so với các đối thủ cạnh tranh?",
+        options: [
+          "VNC chạy nhanh hơn đối thủ",
+          "VNC là miễn phí",
+          "VNC chạy trên nhiều hệ điều hành",
+          "VNC có thể chạy qua trình duyệt web"
+        ],
+        answer: "VNC chạy nhanh hơn đối thủ"
+      },
+      {
+        origId: 100,
+        q: "Chương trình nào sau đây là chương trình Transmission Control Protocol/Internet Protocol (TCP/IP) terminal emulation đầu tiên?",
+        options: ["SSH", "Telnet", "Windows Terminal Services", "Virtual Network Computing"],
+        answer: "Telnet"
+      },
+      {
+        origId: 101,
+        q: "Virtual Private Network (VPN) sử dụng kỹ thuật nào sau đây để bảo mật dữ liệu mà chúng truyền qua Internet?",
+        options: ["Message integrity", "Tunneling", "Authentication", "Cả ba đáp án trên"],
+        answer: "Cả ba đáp án trên"
+      },
+      {
+        origId: 102,
+        q: "Công nghệ nào sau đây có thể phát hiện kẻ xâm nhập, xâm nhập vào trung tâm dữ liệu mạng?",
+        options: ["Smartcards", "Key fobs", "Biometrics", "Video surveillance"],
+        answer: "Video surveillance"
+      },
+      {
+        origId: 103,
+        q: "SSH được tạo ra để cải tiến chương trình Telnet terminal emulation. Đó là sự cải tiến theo cách nào sau đây?",
+        options: [
+          "SSH mã hóa mật khẩu và dữ liệu",
+          "SSH nhanh hơn Telnet",
+          "SSH ít tốn kém hơn Telnet",
+          "SSH cung cấp terminal emulation bằng đồ họa"
+        ],
+        answer: "SSH mã hóa mật khẩu và dữ liệu"
+      },
+      {
+        origId: 104,
+        q: "Remote Desktop Protocol (RDP) được tạo ra để sử dụng với chương trình terminal emulation nào sau đây?",
+        options: ["Citrix WinFrame", "Virtual Network Computing (VNC)", "Windows Terminal Services", "Telnet"],
+        answer: "Windows Terminal Services"
+      },
+      {
+        origId: 105,
+        q: "Giao thức xác thực PPP nào cho phép người dùng xác thực bằng thẻ thông minh, đầu đọc thẻ và máy quét dấu vân tay cũng như tên người dùng và mật khẩu?",
+        options: ["PAP", "PPTP", "EAP", "CHAP"],
+        answer: "EAP"
+      },
+      {
+        origId: 106,
+        q: "Một máy tính xách tay được trang bị máy quét dấu vân tay để xác thực người dùng, máy tính xách tay này đang sử dụng loại công nghệ nào?",
+        options: ["Tamper detection", "Pattern recognition", "Hand geometry", "Biometrics"],
+        answer: "Biometrics"
+      },
+      {
+        origId: 107,
+        q: "Một bộ phận CNTT nhận được lô hàng gồm 20 máy tính mới và Alice được giao nhiệm vụ chuẩn bị triển khai chúng cho người dùng cuối. Điều đầu tiên cô làm là dán một thẻ kim loại có mã vạch vào mỗi máy tính. Thuật ngữ nào sau đây mô tả đúng nhất về chức năng của thủ tục này?",
+        options: ["Port security", "Tamper detection", "Device hardening", "Asset tracking"],
+        answer: "Asset tracking"
+      },
+      {
+        origId: 108,
+        q: "Biện pháp bảo mật vật lý nào sau đây có nhiều khả năng phát hiện mối đe dọa nội bộ nhất?",
+        options: ["Video surveillance", "Smartcards", "Motion detection", "Biometrics"],
+        answer: "Video surveillance"
+      },
+      {
+        origId: 109,
+        q: "Cơ chế bảo mật vật lý nào sau đây có thể \"fail close\" hoặc \"fail open\"?",
+        options: ["Honeypots", "Motion detectors", "Video cameras", "Door locks"],
+        answer: "Door locks"
+      },
+      {
+        origId: 110,
+        q: "Tủ khóa thông minh là thiết bị lưu trữ có thể cung cấp cho người dùng quyền truy cập vào những thứ bên trong nó bằng cách sử dụng nhiều cơ chế bảo mật khác nhau. Công nghệ nào sau đây mà tủ khóa thông minh có thể sử dụng để xác thực người dùng và cung cấp quyền truy cập an toàn vào nội dung của họ?",
+        options: ["Bluetooth", "NFC", "RFID", "Cả ba đáp án trên"],
+        answer: "Cả ba đáp án trên"
+      },
+      {
+        origId: 111,
+        q: "Loại camera nào thường được sử dụng để giám sát video trong các khu vực mạng được bảo mật?",
+        options: ["LDAP", "IP", "CCTT", "NAC"],
+        answer: "IP"
+      },
+      {
+        origId: 112,
+        q: "Loại tấn công nào sau đây có thể được ngăn chặn một cách hiệu quả nhất bằng cách thực hiện chương trình giáo dục và đào tạo nhân viên?",
+        options: ["War driving", "Evil twin", "Logic bomb", "Social engineering"],
+        answer: "Social engineering"
+      },
+      {
+        origId: 113,
+        q: "Phát biểu nào sau đây mô tả ý nghĩa của việc cấu hình \"fail open\" cho khóa tự động trên cửa vào trung tâm dữ liệu?",
+        options: [
+          "Cửa mở trong trường hợp khẩn cấp",
+          "Cửa vẫn ở trạng thái hiện tại trong trường hợp khẩn cấp",
+          "Cửa sẽ khóa trong trường hợp khẩn cấp",
+          "Cửa tiếp tục hoạt động bằng nguồn pin trong trường hợp khẩn cấp"
+        ],
+        answer: "Cửa mở trong trường hợp khẩn cấp"
+      },
+      {
+        origId: 114,
+        q: "Một hệ thống được lắp đặt với tính bảo mật cao yêu cầu người đi vào phải quét võng mạc để mở khóa cửa, hệ thống này đang sử dụng loại công nghệ nào sau đây?",
+        options: ["Pattern recognition", "Biometrics", "Hand geometry", "Tamper detection"],
+        answer: "Biometrics"
+      },
+      {
+        origId: 115,
+        q: "Trong kết nối Virtual Private Network (VPN) host-to-host, tổ hợp thiết bị đầu cuối nào sau đây có nhiều khả năng liên quan nhất?",
+        options: ["Máy trạm và VPN Concentrator", "Máy trạm và máy chủ", "Hai máy trạm", "Hai VPN Concentrator"],
+        answer: "Máy trạm và máy chủ"
+      },
+      {
+        origId: 116,
+        q: "Biện pháp an toàn nào sau đây có thể giám sát các hoạt động cụ thể của những người được ủy quyền trong khu vực nhạy cảm?",
+        options: ["Video surveillance", "Identification badges", "Key fobs", "Motion detection"],
+        answer: "Video surveillance"
+      },
+      {
+        origId: 117,
+        q: "Thiết bị bảo mật vật lý nào sau đây có thể sử dụng RFID thụ động để cho phép người dùng được ủy quyền vào khu vực được bảo mật?",
+        options: ["Smart locker", "Key fob", "Proximity card", "Cả ba đáp án trên"],
+        answer: "Cả ba đáp án trên"
+      },
+      {
+        origId: 118,
+        q: "Một số \"key fob\" được sử dụng để xác thực ở lối vào khu vực bảo mật, nó có bàn phím và yêu cầu người dùng nhập mã PIN trước khi thiết bị được kích hoạt. Thiết bị này đang sử dụng yếu tố xác thực nào sau đây?",
+        options: [
+          "Something you have, something you know",
+          "Something you do, something you have",
+          "Something you are, something you do",
+          "Something you know, something you are"
+        ],
+        answer: "Something you have, something you know"
+      },
+      {
+        origId: 119,
+        q: "Thiết bị bảo mật vật lý nào sau đây có thể cho phép người dùng được ủy quyền vào khu vực bảo mật mà không cần tiếp xúc vật lý với thiết bị?",
+        options: ["Smartcard", "Keycard lock", "Key fob", "Cypher lock"],
+        answer: "Key fob"
+      },
+      {
+        origId: 120,
+        q: "Giám sát video ở các khu vực nhạy cảm, chẳng hạn như trung tâm dữ liệu, có thể hỗ trợ phát hiện loại tấn công nào sau đây?",
+        options: ["Social engineering", "Insider threats", "CDF attack", "Brute-force"],
+        answer: "Insider threats"
+      },
+      {
+        origId: 121,
+        q: "Phát biểu nào sau đây đúng khi quy trình xác thực sinh trắc học cho kết quả \"false positive\"?",
+        options: [
+          "Người dùng không được ủy quyền sẽ được cấp quyền truy cập",
+          "Người dùng được ủy quyền sẽ bị từ chối truy cập",
+          "Người dùng không được ủy quyền sẽ bị từ chối truy cập",
+          "Người dùng được ủy quyền sẽ được cấp quyền truy cập"
+        ],
+        answer: "Người dùng không được ủy quyền sẽ được cấp quyền truy cập"
+      },
+      {
+        origId: 122,
+        q: "Trong kết nối Virtual Private Network (VPN) client-to-site, tổ hợp thiết bị đầu cuối nào sau đây có nhiều khả năng liên quan nhất?",
+        options: ["Hai máy trạm", "Máy trạm và máy chủ", "Máy trạm và VPN Concentrator", "Hai VPN Concentrator"],
+        answer: "Máy trạm và VPN Concentrator"
+      },
+      {
+        origId: 123,
+        q: "Một tòa nhà chính phủ được bảo mật có chức năng quét khuôn mặt của những người đi vào và so sánh chúng với cơ sở dữ liệu về những người được ủy quyền, tòa nhà này đang sử dụng loại công nghệ nào sau đây?",
+        options: ["Tamper detection", "Pattern recognition", "Hand geometry", "Biometrics"],
+        answer: "Biometrics"
+      },
+      {
+        origId: 124,
+        q: "Phương tiện nào sau đây không ngăn chặn các hành vi vi phạm an toàn vật lý đối với trung tâm dữ liệu mạng?",
+        options: ["Locks", "Badges", "Tailgaters", "Key fobs"],
+        answer: "Tailgaters"
+      },
+      {
+        origId: 125,
+        q: "Các thiết bị \"Identification badges, key fobs, access control vestibules\" thuộc loại thiết bị bảo mật nào sau đây?",
+        options: ["Port security", "Data security", "Asset tracking", "Physical security"],
+        answer: "Physical security"
+      },
+      {
+        origId: 126,
+        q: "Virtual Private Network (VPN) sử dụng đường hầm (tunneling), là quá trình đóng gói gói dữ liệu trong một gói khác để truyền qua kết nối mạng, thường là sử dụng Internet. Hệ thống mã hóa toàn bộ gói dữ liệu được đóng gói để bảo vệ. Split tunnelling là một biến thể của phương pháp này, nó mang lại những ưu điểm nào sau đây?",
+        options: [
+          "Truy cập vào các thiết bị mạng cục bộ khi kết nối với VPN, bảo vệ tính toàn vẹn dữ liệu bổ sung",
+          "Bảo toàn băng thông VPN, truy cập vào các thiết bị mạng cục bộ khi kết nối với VPN",
+          "Bảo vệ tính toàn vẹn dữ liệu bổ sung, truyền dữ liệu nhanh hơn thông qua ghép kênh",
+          "Truyền dữ liệu nhanh hơn thông qua ghép kênh, bảo toàn băng thông VPN"
+        ],
+        answer: "Bảo toàn băng thông VPN, truy cập vào các thiết bị mạng cục bộ khi kết nối với VPN"
+      },
+      {
+        origId: 127,
+        q: "Phát biểu nào sau đây mô tả ý nghĩa của việc cấu hình \"fail closed\" cho khóa tự động trên cửa vào trung tâm dữ liệu?",
+        options: [
+          "Cửa sẽ khóa trong trường hợp khẩn cấp",
+          "Cửa vẫn ở trạng thái hiện tại trong trường hợp khẩn cấp",
+          "Cửa mở trong trường hợp khẩn cấp",
+          "Cửa tiếp tục hoạt động bằng nguồn pin trong trường hợp khẩn cấp"
+        ],
+        answer: "Cửa sẽ khóa trong trường hợp khẩn cấp"
+      },
+      {
+        origId: 128,
+        q: "Sau sự cố trung tâm dữ liệu của công ty bạn bị xâm nhập bởi một kẻ đột nhập, ban quản lý đã lắp đặt một cửa đôi ở lối vào trung tâm dữ liệu. Hai cửa này có một sảnh nhỏ ở giữa, và một cửa phải đóng trước khi cửa kia có thể mở. Thuật ngữ nào sau đây mô tả sự sắp xếp này?",
+        options: ["Server closet", "Mantrap", "Controlled entrance", "Honeypot"],
+        answer: "Mantrap"
+      },
+      {
+        origId: 129,
+        q: "Công ty của Ralph đã mua máy tính mới để thay thế một số máy trạm cũ hiện đang được sử dụng. Ralph được giao nhiệm vụ thu xếp những chiếc máy tính cũ để bán đi. Chúng sẽ được bán cho một đại lý đồ cũ ở địa phương. Để đại lý chấp nhận máy tính, chúng phải có hệ điều hành hoạt động tốt. Chính sách của công ty cũng quy định rằng tất cả các ứng dụng và dữ liệu của máy tính phải bị xóa vĩnh viễn trước khi thải bỏ. Nhiệm vụ nào sau đây Ralph sẽ phải thực hiện trước khi bán máy tính?",
+        options: [
+          "Thực hiện khôi phục cài đặt gốc",
+          "Gỡ cài đặt tất cả ứng dụng",
+          "Xóa tất cả các file dữ liệu",
+          "Chạy tiện ích xóa ổ đĩa và cài đặt lại hệ điều hành"
+        ],
+        answer: "Chạy tiện ích xóa ổ đĩa và cài đặt lại hệ điều hành"
+      },
+      {
+        origId: 130,
+        q: "Phát biểu nào sau đây giải thích tại sao duyệt web qua kết nối Virtual Private Network (VPN) client-to-site thường chậm hơn nhiều so với duyệt cục bộ?",
+        options: [
+          "Trình duyệt đang sử dụng kết nối Internet của mạng từ xa",
+          "Ứng dụng trình duyệt đang chạy trên máy chủ VPN",
+          "Mã hóa VPN đòi hỏi nhiều bộ xử lý",
+          "Đường hầm VPN hạn chế lượng băng thông khả dụng"
+        ],
+        answer: "Trình duyệt đang sử dụng kết nối Internet của mạng từ xa"
+      }
+    ];
+
+    // Ánh xạ nhanh theo origId để khôi phục dữ liệu từ localStorage
+    const RAW_BY_ID = new Map(RAW_QUESTIONS.map((item) => [item.origId, item]));
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEY = 'atmmt_quiz_full_130_v1';
+
+    // Các cụm từ bắt buộc giữ cố định ở vị trí D (index 3) khi xáo trộn đáp án
+    const FIXED_LAST_PHRASES = [
+      'cả ba đáp án trên',
+      'không phải các yếu tố trên'
+    ];
+
+    const SCOPE_META = {
+      all: { label: 'Toàn bộ 130 câu (1–130)', min: 1, max: 130 },
+      part1: { label: 'Phần 1 (Câu 1–65)', min: 1, max: 65 },
+      part2: { label: 'Phần 2 (Câu 66–130)', min: 66, max: 130 }
+    };
+
+    // =========================================================================
+    // 2. TRẠNG THÁI ỨNG DỤNG & BỘ ĐẾM THỜI GIAN TỰ ĐỘNG CHUYỂN CÂU
+    // =========================================================================
+    let appState = {
+      activeScope: 'all',    // 'all' | 'part1' | 'part2'
+      viewMode: 'single',    // 'single' | 'all'
+      allFilter: 'all',      // 'all' | 'unanswered' | 'wrong'
+      autoAdvance: false,    // Tự động chuyển câu sau khi trả lời đúng
+      sessions: {
+        all: null,
+        part1: null,
+        part2: null
+      }
+    };
+
+    let autoAdvanceTimer = null;
+
+    // =========================================================================
+    // 3. THUẬT TOÁN XÁO TRỘN FISHER-YATES & XÁO TRỘN ĐÁP ÁN THÔNG MINH
+    // =========================================================================
+    function fisherYatesShuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function isFixedLastOption(text) {
+      const normalized = String(text).trim().toLowerCase();
+      return FIXED_LAST_PHRASES.some((phrase) => normalized.includes(phrase));
+    }
+
+    /**
+     * Xáo trộn 4 phương án A, B, C, D.
+     * Nếu có phương án chứa "Cả ba đáp án trên" hoặc "Không phải các yếu tố trên",
+     * giữ cố định phương án đó ở vị trí D (index 3), chỉ xáo trộn 3 phương án còn lại.
+     */
+    function shuffleOptionsSmart(rawItem) {
+      const fixedIdx = rawItem.options.findIndex((opt) => isFixedLastOption(opt));
+      if (fixedIdx !== -1) {
+        const fixedOpt = rawItem.options[fixedIdx];
+        const others = rawItem.options.filter((_, idx) => idx !== fixedIdx);
+        return [...fisherYatesShuffle(others), fixedOpt];
+      }
+      return fisherYatesShuffle(rawItem.options);
+    }
+
+    function getRawListForScope(scopeKey) {
+      const meta = SCOPE_META[scopeKey] || SCOPE_META.all;
+      return RAW_QUESTIONS.filter((item) => item.origId >= meta.min && item.origId <= meta.max);
+    }
+
+    function createFreshSession(sourceList, isRetryMode = false) {
+      const questions = fisherYatesShuffle(sourceList).map((raw) => {
+        const shuffledOptions = shuffleOptionsSmart(raw);
+        let correctIndex = shuffledOptions.indexOf(raw.answer);
+        if (correctIndex === -1) correctIndex = 0; // Dự phòng an toàn
+        return {
+          origId: raw.origId,
+          q: raw.q,
+          options: shuffledOptions,
+          correctIndex,
+          selectedIndex: null,
+          isCorrect: null
+        };
+      });
+
+      return {
+        questions,
+        currentIndex: 0,
+        isRetryMode,
+        summaryAutoShown: false
+      };
+    }
+
+    function getActiveSession() {
+      const scope = appState.activeScope;
+      if (!appState.sessions[scope]) {
+        appState.sessions[scope] = createFreshSession(getRawListForScope(scope), false);
+      }
+      return appState.sessions[scope];
+    }
+
+    // =========================================================================
+    // 4. LƯU & KHÔI PHỤC TIẾN TRÌNH VỚI LOCALSTORAGE
+    // =========================================================================
+    function saveStateToStorage() {
+      try {
+        const compactSessions = {};
+        for (const key of ['all', 'part1', 'part2']) {
+          const sess = appState.sessions[key];
+          if (!sess) {
+            compactSessions[key] = null;
+          } else {
+            compactSessions[key] = {
+              currentIndex: sess.currentIndex,
+              isRetryMode: sess.isRetryMode,
+              summaryAutoShown: sess.summaryAutoShown,
+              questions: sess.questions.map((item) => ({
+                origId: item.origId,
+                options: item.options,
+                correctIndex: item.correctIndex,
+                selectedIndex: item.selectedIndex,
+                isCorrect: item.isCorrect
+              }))
+            };
+          }
+        }
+
+        const payload = {
+          activeScope: appState.activeScope,
+          viewMode: appState.viewMode,
+          allFilter: appState.allFilter,
+          autoAdvance: appState.autoAdvance,
+          sessions: compactSessions
+        };
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (err) {
+        // Bỏ qua nếu môi trường hạn chế localStorage
+      }
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return false;
+
+        if (SCOPE_META[parsed.activeScope]) {
+          appState.activeScope = parsed.activeScope;
+        }
+        if (parsed.viewMode === 'single' || parsed.viewMode === 'all') {
+          appState.viewMode = parsed.viewMode;
+        }
+        if (['all', 'unanswered', 'wrong'].includes(parsed.allFilter)) {
+          appState.allFilter = parsed.allFilter;
+        }
+        appState.autoAdvance = Boolean(parsed.autoAdvance);
+
+        if (parsed.sessions && typeof parsed.sessions === 'object') {
+          for (const key of ['all', 'part1', 'part2']) {
+            const s = parsed.sessions[key];
+            if (s && Array.isArray(s.questions) && s.questions.length > 0) {
+              const hydrated = [];
+              let valid = true;
+              for (const qItem of s.questions) {
+                const orig = RAW_BY_ID.get(qItem.origId);
+                if (!orig || !Array.isArray(qItem.options) || qItem.options.length !== 4) {
+                  valid = false;
+                  break;
+                }
+                hydrated.push({
+                  origId: orig.origId,
+                  q: orig.q,
+                  options: qItem.options,
+                  correctIndex: qItem.correctIndex,
+                  selectedIndex: qItem.selectedIndex,
+                  isCorrect: qItem.isCorrect
+                });
+              }
+              if (valid) {
+                appState.sessions[key] = {
+                  questions: hydrated,
+                  currentIndex: Math.min(Math.max(0, Number(s.currentIndex) || 0), hydrated.length - 1),
+                  isRetryMode: Boolean(s.isRetryMode),
+                  summaryAutoShown: Boolean(s.summaryAutoShown)
+                };
+              }
+            }
+          }
+        }
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 5. TIỆN ÍCH HIỂN THỊ AN TOÀN & THÔNG BÁO TOAST
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function cancelAutoAdvance() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-anim bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-slate-700';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 6. XỬ LÝ CHỌN ĐÁP ÁN (BÁO ĐÚNG/SAI TỨC THÌ & KHÓA CÂU)
+    // =========================================================================
+    function handleSelectOption(qIndex, optIndex) {
+      const sess = getActiveSession();
+      const qObj = sess.questions[qIndex];
+      if (!qObj || qObj.selectedIndex !== null) return; // Đã khóa
+
+      cancelAutoAdvance();
+
+      qObj.selectedIndex = optIndex;
+      qObj.isCorrect = optIndex === qObj.correctIndex;
+
+      saveStateToStorage();
+      updateStatsAndControls();
+      renderNavGrids();
+
+      if (appState.viewMode === 'single') {
+        renderSingleQuestion();
+      } else {
+        // Cập nhật trực tiếp thẻ câu hỏi để không làm giật cuộn trang hoặc ẩn mất thẻ khi đang lọc
+        const cardEl = document.getElementById(`all-q-card-${qIndex}`);
+        if (cardEl) {
+          cardEl.outerHTML = buildQuestionCardHTML(qObj, qIndex, true);
+        }
+      }
+
+      // Kiểm tra hoàn thành toàn bộ lượt hiện tại
+      const allAnswered = sess.questions.every((q) => q.selectedIndex !== null);
+      if (allAnswered && !sess.summaryAutoShown) {
+        sess.summaryAutoShown = true;
+        saveStateToStorage();
+        setTimeout(() => openSummaryModal(), 500);
+        return;
+      }
+
+      // Tự động chuyển câu nếu bật tùy chọn và trả lời đúng (chế độ Làm từng câu)
+      if (appState.viewMode === 'single' && appState.autoAdvance && qObj.isCorrect) {
+        autoAdvanceTimer = setTimeout(() => {
+          const currentSess = getActiveSession();
+          // Ưu tiên nhảy tới câu tiếp theo chưa làm, hoặc câu kế tiếp
+          let nextIdx = -1;
+          for (let i = currentSess.currentIndex + 1; i < currentSess.questions.length; i++) {
+            if (currentSess.questions[i].selectedIndex === null) {
+              nextIdx = i;
+              break;
+            }
+          }
+          if (nextIdx === -1 && currentSess.currentIndex < currentSess.questions.length - 1) {
+            nextIdx = currentSess.currentIndex + 1;
+          }
+          if (nextIdx !== -1) {
+            currentSess.currentIndex = nextIdx;
+            saveStateToStorage();
+            renderSingleQuestion();
+            renderNavGrids();
+          }
+        }, 700);
+      }
+    }
+
+    // =========================================================================
+    // 7. TẠO HTML CHO MỖI THẺ CÂU HỎI
+    // =========================================================================
+    function buildQuestionCardHTML(qObj, qIndex, isAllMode = false) {
+      const sess = getActiveSession();
+      const isAnswered = qObj.selectedIndex !== null;
+      const correctIndex = qObj.correctIndex;
+      const correctLetter = LETTERS[correctIndex];
+
+      const optionsHTML = qObj.options.map((optText, optIdx) => {
+        const letter = LETTERS[optIdx];
+        let btnClasses =
+          'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all duration-150 flex items-start gap-3 ';
+        let letterClasses =
+          'w-7 h-7 rounded-lg flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 mt-0.5 ';
+        let statusIcon = '';
+
+        if (!isAnswered) {
+          btnClasses +=
+            'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer active:scale-[0.995]';
+          letterClasses += 'bg-slate-100 text-slate-700';
+        } else {
+          btnClasses += 'cursor-default ';
+          const isSelected = optIdx === qObj.selectedIndex;
+          const isRightOption = optIdx === correctIndex;
+
+          if (isRightOption) {
+            btnClasses += 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-xs';
+            letterClasses += 'bg-emerald-600 text-white';
+            statusIcon = `
+              <span class="ml-auto shrink-0 text-emerald-600 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+              </span>`;
+          } else if (isSelected && !isRightOption) {
+            btnClasses += 'bg-rose-50 border-rose-500 text-rose-950 shadow-xs';
+            letterClasses += 'bg-rose-600 text-white';
+            statusIcon = `
+              <span class="ml-auto shrink-0 text-rose-600 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </span>`;
+          } else {
+            btnClasses += 'bg-slate-50/70 border-slate-200 text-slate-500 opacity-75';
+            letterClasses += 'bg-slate-200 text-slate-500';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="handleSelectOption(${qIndex}, ${optIdx})"
+            ${isAnswered ? 'disabled' : ''}
+            class="${btnClasses}"
+          >
+            <span class="${letterClasses}">${letter}</span>
+            <span class="text-sm sm:text-base font-medium leading-relaxed break-words">${escapeHtml(optText)}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHTML = '';
+      if (isAnswered) {
+        if (qObj.isCorrect) {
+          feedbackHTML = `
+            <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-2.5 text-sm font-semibold">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Chính xác!</span>
+            </div>
+          `;
+        } else {
+          feedbackHTML = `
+            <div class="mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 flex items-center gap-2.5 text-sm font-semibold">
+              <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Chưa đúng! Đáp án đúng là ${correctLetter}</span>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <article
+          ${isAllMode ? `id="all-q-card-${qIndex}"` : ''}
+          class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 scroll-mt-40"
+        >
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-bold">
+              Câu ${qIndex + 1} / ${sess.questions.length}
+            </span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold border border-slate-200">
+              Câu gốc #${qObj.origId}
+            </span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4 sm:mb-5">
+            ${escapeHtml(qObj.q)}
+          </h3>
+
+          <div class="space-y-2.5">
+            ${optionsHTML}
+          </div>
+
+          ${feedbackHTML}
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 8. CẬP NHẬT TOÀN BỘ GIAO DIỆN
+    // =========================================================================
+    function updateScopeButtons() {
+      for (const key of ['all', 'part1', 'part2']) {
+        const btn = document.getElementById(`scope-${key}-btn`);
+        if (!btn) continue;
+        if (appState.activeScope === key) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition bg-indigo-600 text-white shadow-xs';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:text-slate-900';
+        }
+      }
+    }
+
+    function updateStatsAndControls() {
+      const sess = getActiveSession();
+      const total = sess.questions.length;
+      const answered = sess.questions.filter((q) => q.selectedIndex !== null).length;
+      const correct = sess.questions.filter((q) => q.isCorrect === true).length;
+      const wrong = sess.questions.filter((q) => q.isCorrect === false).length;
+      const unanswered = total - answered;
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : '0.00';
+      const percent = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      // Thanh header
+      document.getElementById('stat-answered').textContent = `${answered}/${total}`;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+      document.getElementById('stat-score').textContent = score10;
+      document.getElementById('stat-percent-text').textContent = `${percent}% hoàn thành`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+
+      // Nhãn phụ dưới tiêu đề
+      const scopeLabel = SCOPE_META[appState.activeScope].label;
+      document.getElementById('session-subtitle').textContent = sess.isRetryMode
+        ? `${scopeLabel} • Đang ôn lại ${total} câu sai`
+        : `${scopeLabel} • Tự động lưu tiến trình`;
+
+      // Nhãn tổng số câu ở Navigator
+      document.getElementById('nav-total-label').textContent = `${total} câu`;
+      document.getElementById('mobile-nav-total-label').textContent = `${total} câu hỏi`;
+
+      // Bộ đếm trong thanh lọc nhanh (chế độ Xem tất cả)
+      document.getElementById('filter-count-all').textContent = total;
+      document.getElementById('filter-count-unanswered').textContent = unanswered;
+      document.getElementById('filter-count-wrong').textContent = wrong;
+
+      // Nút Làm lại các câu sai
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      if (wrong > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('retry-wrong-count').textContent = wrong;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      // Banner khi đang ở lượt ôn câu sai
+      const retryBanner = document.getElementById('retry-banner');
+      if (sess.isRetryMode) {
+        retryBanner.classList.remove('hidden');
+        document.getElementById('retry-banner-text').textContent =
+          `Chế độ luyện lại câu sai (${total} câu) thuộc ${scopeLabel}`;
+      } else {
+        retryBanner.classList.add('hidden');
+      }
+
+      // Đồng bộ checkbox tự động chuyển câu
+      document.getElementById('toggle-auto-advance').checked = appState.autoAdvance;
+    }
+
+    function updateFilterButtons() {
+      for (const f of ['all', 'unanswered', 'wrong']) {
+        const btn = document.getElementById(`filter-${f}-btn`);
+        if (!btn) continue;
+        if (appState.allFilter === f) {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-indigo-700 shadow-xs';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+        }
+      }
+    }
+
+    function renderSingleQuestion() {
+      const sess = getActiveSession();
+      const qObj = sess.questions[sess.currentIndex];
+      if (!qObj) return;
+
+      document.getElementById('single-question-card').innerHTML =
+        buildQuestionCardHTML(qObj, sess.currentIndex, false);
+      document.getElementById('single-counter').textContent =
+        `Câu ${sess.currentIndex + 1} / ${sess.questions.length}`;
+      document.getElementById('btn-prev').disabled = sess.currentIndex === 0;
+      document.getElementById('btn-next').disabled = sess.currentIndex === sess.questions.length - 1;
+    }
+
+    function renderAllQuestions() {
+      const sess = getActiveSession();
+      const container = document.getElementById('all-view-container');
+
+      const filteredEntries = sess.questions
+        .map((qObj, idx) => ({ qObj, idx }))
+        .filter(({ qObj }) => {
+          if (appState.allFilter === 'unanswered') return qObj.selectedIndex === null;
+          if (appState.allFilter === 'wrong') return qObj.isCorrect === false;
+          return true;
+        });
+
+      if (filteredEntries.length === 0) {
+        const emptyTitle =
+          appState.allFilter === 'wrong'
+            ? 'Tuyệt vời! Bạn chưa làm sai câu nào.'
+            : 'Bạn đã hoàn thành tất cả câu hỏi trong danh sách!';
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <p class="text-base font-bold text-slate-800">${emptyTitle}</p>
+            <button
+              type="button"
+              onclick="setAllFilter('all')"
+              class="mt-4 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold transition"
+            >
+              Xem lại tất cả câu hỏi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredEntries
+        .map(({ qObj, idx }) => buildQuestionCardHTML(qObj, idx, true))
+        .join('');
+    }
+
+    function renderNavGrids() {
+      const sess = getActiveSession();
+      const html = sess.questions.map((qObj, idx) => {
+        let classes =
+          'h-8 sm:h-9 rounded-lg text-xs font-bold transition flex items-center justify-center border ';
+
+        if (qObj.isCorrect === true) {
+          classes += 'bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600 ';
+        } else if (qObj.isCorrect === false) {
+          classes += 'bg-rose-500 text-white border-rose-600 hover:bg-rose-600 ';
+        } else {
+          classes += 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 ';
+        }
+
+        if (appState.viewMode === 'single' && idx === sess.currentIndex) {
+          classes += 'ring-2 ring-indigo-600 ring-offset-1 ';
+        }
+
+        return `
+          <button type="button" onclick="jumpToQuestion(${idx})" class="${classes}" title="Câu ${idx + 1} (Câu gốc #${qObj.origId})">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('desktop-nav-grid').innerHTML = html;
+      document.getElementById('mobile-nav-grid').innerHTML = html;
+    }
+
+    function renderAll() {
+      updateScopeButtons();
+      updateStatsAndControls();
+      updateFilterButtons();
+      renderNavGrids();
+
+      const singleContainer = document.getElementById('single-view-container');
+      const allContainer = document.getElementById('all-view-container');
+      const singleBtn = document.getElementById('mode-single-btn');
+      const allBtn = document.getElementById('mode-all-btn');
+      const autoAdvanceWrapper = document.getElementById('auto-advance-wrapper');
+      const allFilterBar = document.getElementById('all-filter-bar');
+
+      if (appState.viewMode === 'single') {
+        singleContainer.classList.remove('hidden');
+        allContainer.classList.add('hidden');
+        autoAdvanceWrapper.classList.remove('hidden');
+        allFilterBar.classList.add('hidden');
+        singleBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-xs';
+        allBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+        renderSingleQuestion();
+      } else {
+        singleContainer.classList.add('hidden');
+        allContainer.classList.remove('hidden');
+        autoAdvanceWrapper.classList.add('hidden');
+        allFilterBar.classList.remove('hidden');
+        allBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-xs';
+        singleBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+        renderAllQuestions();
+      }
+    }
+
+    // =========================================================================
+    // 9. CHUYỂN PHẠM VI, ĐIỀU HƯỚNG, LỌC & ÔN LẠI CÂU SAI
+    // =========================================================================
+    function switchScope(scopeKey) {
+      if (!SCOPE_META[scopeKey] || appState.activeScope === scopeKey) return;
+      cancelAutoAdvance();
+      appState.activeScope = scopeKey;
+      appState.allFilter = 'all';
+      getActiveSession(); // Khởi tạo nếu phạm vi này chưa có dữ liệu
+      saveStateToStorage();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Đã chuyển sang ${SCOPE_META[scopeKey].label}`);
+    }
+
+    function setAllFilter(filterKey) {
+      appState.allFilter = filterKey;
+      saveStateToStorage();
+      updateFilterButtons();
+      renderAllQuestions();
+    }
+
+    function jumpToQuestion(idx) {
+      cancelAutoAdvance();
+      closeMobileDrawer();
+      const sess = getActiveSession();
+      if (idx < 0 || idx >= sess.questions.length) return;
+
+      if (appState.viewMode === 'single') {
+        sess.currentIndex = idx;
+        saveStateToStorage();
+        renderSingleQuestion();
+        renderNavGrids();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        let el = document.getElementById(`all-q-card-${idx}`);
+        if (!el && appState.allFilter !== 'all') {
+          appState.allFilter = 'all';
+          saveStateToStorage();
+          updateFilterButtons();
+          renderAllQuestions();
+          el = document.getElementById(`all-q-card-${idx}`);
+        }
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function goPrev() {
+      cancelAutoAdvance();
+      const sess = getActiveSession();
+      if (sess.currentIndex > 0) {
+        sess.currentIndex--;
+        saveStateToStorage();
+        renderSingleQuestion();
+        renderNavGrids();
+      }
+    }
+
+    function goNext() {
+      cancelAutoAdvance();
+      const sess = getActiveSession();
+      if (sess.currentIndex < sess.questions.length - 1) {
+        sess.currentIndex++;
+        saveStateToStorage();
+        renderSingleQuestion();
+        renderNavGrids();
+      }
+    }
+
+    function startRetryWrong() {
+      cancelAutoAdvance();
+      const sess = getActiveSession();
+      const wrongRawList = sess.questions
+        .filter((q) => q.isCorrect === false)
+        .map((q) => RAW_BY_ID.get(q.origId))
+        .filter(Boolean);
+
+      if (wrongRawList.length === 0) return;
+
+      appState.sessions[appState.activeScope] = createFreshSession(wrongRawList, true);
+      appState.allFilter = 'all';
+      saveStateToStorage();
+      closeSummaryModal();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Đã tạo lượt ôn tập ${wrongRawList.length} câu làm sai`);
+    }
+
+    function executeRestartCurrentScope() {
+      cancelAutoAdvance();
+      const scope = appState.activeScope;
+      appState.sessions[scope] = createFreshSession(getRawListForScope(scope), false);
+      appState.allFilter = 'all';
+      saveStateToStorage();
+      closeConfirmResetModal();
+      closeSummaryModal();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Đã xáo trộn bộ đề mới (${SCOPE_META[scope].label})`);
+    }
+
+    function requestRestartCurrentScope() {
+      const sess = getActiveSession();
+      const answeredCount = sess.questions.filter((q) => q.selectedIndex !== null).length;
+      if (answeredCount === 0 && !sess.isRetryMode) {
+        executeRestartCurrentScope();
+      } else {
+        openConfirmResetModal();
+      }
+    }
+
+    // =========================================================================
+    // 10. QUẢN LÝ CÁC HỘP THOẠI (MODAL & DRAWER)
+    // =========================================================================
+    function openSummaryModal() {
+      cancelAutoAdvance();
+      const sess = getActiveSession();
+      const total = sess.questions.length;
+      const correct = sess.questions.filter((q) => q.isCorrect === true).length;
+      const wrong = sess.questions.filter((q) => q.isCorrect === false).length;
+      const unanswered = total - correct - wrong;
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : '0.00';
+      const accuracy = total > 0 ? ((correct / total) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('summary-score-10').textContent = score10;
+      document.getElementById('summary-fraction').textContent = `${correct} / ${total} câu đúng`;
+      document.getElementById('summary-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('summary-correct').textContent = correct;
+      document.getElementById('summary-wrong').textContent = wrong;
+      document.getElementById('summary-unanswered').textContent = unanswered;
+
+      document.getElementById('summary-subtitle').textContent =
+        unanswered === 0
+          ? 'Chúc mừng! Bạn đã hoàn thành toàn bộ lượt làm bài này.'
+          : `Bạn còn ${unanswered} câu chưa trả lời trong ${SCOPE_META[appState.activeScope].label}.`;
+
+      const retryBtn = document.getElementById('summary-retry-wrong');
+      if (wrong > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `Làm lại ${wrong} câu sai`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('summary-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('summary-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConfirmResetModal() {
+      const scopeLabel = SCOPE_META[appState.activeScope].label;
+      document.getElementById('confirm-reset-desc').textContent =
+        `Tiến trình hiện tại của "${scopeLabel}" sẽ bị xóa và hệ thống sẽ xáo trộn một bộ đề mới hoàn toàn.`;
+      const modal = document.getElementById('confirm-reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmResetModal() {
+      const modal = document.getElementById('confirm-reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openMobileDrawer() {
+      document.getElementById('mobile-nav-drawer').classList.remove('hidden');
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById('mobile-nav-drawer').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 11. GẮN SỰ KIỆN & PHÍM TẮT BÀN PHÍM
+    // =========================================================================
+    document.getElementById('mode-single-btn').addEventListener('click', () => {
+      if (appState.viewMode !== 'single') {
+        appState.viewMode = 'single';
+        saveStateToStorage();
+        renderAll();
+      }
+    });
+
+    document.getElementById('mode-all-btn').addEventListener('click', () => {
+      if (appState.viewMode !== 'all') {
+        cancelAutoAdvance();
+        appState.viewMode = 'all';
+        saveStateToStorage();
+        renderAll();
+      }
+    });
+
+    document.getElementById('toggle-auto-advance').addEventListener('change', (e) => {
+      appState.autoAdvance = e.target.checked;
+      saveStateToStorage();
+      showToast(
+        appState.autoAdvance
+          ? 'Đã bật tự động chuyển câu khi trả lời đúng'
+          : 'Đã tắt tự động chuyển câu'
+      );
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', goPrev);
+    document.getElementById('btn-next').addEventListener('click', goNext);
+    document.getElementById('btn-restart').addEventListener('click', requestRestartCurrentScope);
+    document.getElementById('btn-retry-wrong').addEventListener('click', startRetryWrong);
+    document.getElementById('btn-exit-retry').addEventListener('click', executeRestartCurrentScope);
+    document.getElementById('btn-show-summary').addEventListener('click', openSummaryModal);
+
+    // Mobile drawer
+    document.getElementById('mobile-nav-toggle').addEventListener('click', openMobileDrawer);
+    document.getElementById('mobile-nav-close').addEventListener('click', closeMobileDrawer);
+    document.getElementById('mobile-nav-backdrop').addEventListener('click', closeMobileDrawer);
+
+    // Summary modal
+    document.getElementById('summary-close-x').addEventListener('click', closeSummaryModal);
+    document.getElementById('summary-close-btn').addEventListener('click', closeSummaryModal);
+    document.getElementById('summary-backdrop').addEventListener('click', closeSummaryModal);
+    document.getElementById('summary-retry-wrong').addEventListener('click', startRetryWrong);
+    document.getElementById('summary-restart-all').addEventListener('click', executeRestartCurrentScope);
+
+    // Confirm reset modal
+    document.getElementById('confirm-reset-cancel').addEventListener('click', closeConfirmResetModal);
+    document.getElementById('confirm-reset-backdrop').addEventListener('click', closeConfirmResetModal);
+    document.getElementById('confirm-reset-ok').addEventListener('click', executeRestartCurrentScope);
+
+    // Phím tắt cho chế độ Làm từng câu
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const summaryOpen = !document.getElementById('summary-modal').classList.contains('hidden');
+      const confirmOpen = !document.getElementById('confirm-reset-modal').classList.contains('hidden');
+      const drawerOpen = !document.getElementById('mobile-nav-drawer').classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (summaryOpen) closeSummaryModal();
+        if (confirmOpen) closeConfirmResetModal();
+        if (drawerOpen) closeMobileDrawer();
+        return;
+      }
+
+      if (summaryOpen || confirmOpen || drawerOpen) return;
+      if (appState.viewMode !== 'single') return;
+
+      const sess = getActiveSession();
+      const key = e.key.toLowerCase();
+
+      if (key === 'a' || key === '1') {
+        handleSelectOption(sess.currentIndex, 0);
+      } else if (key === 'b' || key === '2') {
+        handleSelectOption(sess.currentIndex, 1);
+      } else if (key === 'c' || key === '3') {
+        handleSelectOption(sess.currentIndex, 2);
+      } else if (key === 'd' || key === '4') {
+        handleSelectOption(sess.currentIndex, 3);
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goPrev();
+      }
+    });
+
+    // =========================================================================
+    // 12. KHỞI CHẠY ỨNG DỤNG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const restored = loadStateFromStorage();
+        getActiveSession(); // Đảm bảo phạm vi mặc định ("all" — 130 câu) sẵn sàng
+        saveStateToStorage();
+        renderAll();
+
+        if (restored) {
+          const answered = getActiveSession().questions.filter((q) => q.selectedIndex !== null).length;
+          if (answered > 0) {
+            showToast(`Đã khôi phục tiến trình (${answered} câu đã làm)`);
+          }
+        }
+      } catch (err) {
+        console.error('Lỗi khởi tạo ứng dụng trắc nghiệm:', err);
+      }
+    });
+  </script>
+</body>
+</html>
